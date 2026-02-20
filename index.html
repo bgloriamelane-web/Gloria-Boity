@@ -98,7 +98,107 @@
 
 
 
+<!-- About / Resume Section -->
+<section id="about" class="resume-section py-5">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-10">
+        <div class="resume-card row g-4 align-items-start">
+
+          <!-- Left column: profile + contact + skills -->
+          <div class="col-md-4 text-center text-md-start">
+            <img src="Gloria.png" alt="Profile picture of Gloria Mocumi" class="resume-avatar mb-4">
+
+            <div class="contact-buttons">
+              <button class="contact-btn" type="button">
+                <i class="bi bi-person-fill"></i>
+                <span>Gloria Mocumi</span>
+              </button>
+              <button class="contact-btn" type="button">
+                <i class="bi bi-briefcase-fill"></i>
+                <span>Web Developer</span>
+              </button>
+              <button class="contact-btn" type="button">
+                <i class="bi bi-telephone-fill"></i>
+                <span>061 292 1149</span>
+              </button>
+              <a href="mailto:bgloriamelane@gmail.com" class="contact-btn contact-btn-link">
+                <i class="bi bi-envelope-fill"></i>
+                <span>bgloriamelane@gmail.com</span>
+              </a>
+            </div>
+
+            <h4 class="h6 text-uppercase text-muted mb-2">Skills</h4>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="badge bg-secondary">HTML</span>
+              <span class="badge bg-secondary">CSS</span>
+              <span class="badge bg-secondary">Bootstrap</span>
+              <span class="badge bg-secondary">Responsive Design</span>
+              <span class="badge bg-secondary">Git</span>
+            </div>
+          </div>
+
+          <!-- Right column: About me -->
+          <div class="col-md-8">
+            <span class="badge bg-light text-primary text-uppercase small mb-2">About me</span>
+            <h2 class="h4 mb-3">A bit about me</h2>
+            <p class="text-muted small mb-0">
+              I am a detail‑oriented web developer who enjoys turning ideas into clean, responsive interfaces.
+              I care about structure, colour, and readability, and I’m always learning new ways to make the web
+              more intuitive and accessible. I enjoy collaborating with others, simplifying complex problems,
+              and building experiences that feel both modern and easy to use.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
     <script src="https://unpkg.com/ionicons@5.4.0/dist/ionicons.js"></script>
+    
+    <script>
+        // Project Modal Functionality
+        const modal = document.getElementById('projectModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalTitle = document.getElementById('modalTitle');
+        const viewButtons = document.querySelectorAll('.view-website-btn');
+        const closeButton = document.querySelector('.modal-close');
+        const overlay = document.querySelector('.modal-overlay');
+
+        // Open modal when clicking "View Website" button
+        viewButtons.forEach(button => {
+            button.addEventListener('click', (e) => {
+                e.preventDefault();
+                const imageSrc = button.getAttribute('data-image');
+                const title = button.getAttribute('data-title');
+                
+                modalImage.src = imageSrc;
+                modalImage.alt = title + ' Project';
+                modalTitle.textContent = title;
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+
+        // Close modal functions
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        closeButton.addEventListener('click', closeModal);
+        overlay.addEventListener('click', closeModal);
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+    </script>
 
     <!-- Projects Section -->
         <section id="projects" style="padding: 80px 5%; background: #000000; border-bottom: 8px solid #222222;">
@@ -107,14 +207,14 @@
             <div class="projects-grid">
                 <!-- Project 1: Netflix -->
                 <article class="project-card">
-                    <div class="project-banner" style="background: linear-gradient(135deg, #E50914 0%, #B20710 100%);">
-                        <span style="font-size: 48px; font-weight: 900; color: rgba(255,255,255,0.3);">N</span>
+                    <div class="project-banner">
+                        <img src="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=800&h=400&fit=crop" alt="Netflix Clone Project" class="project-cover">
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">Netflix Clone</h3>
                         <p class="project-subtitle">Built with HTML and CSS</p>
                         <div class="project-actions">
-                            <a href="#" class="btn-primary">View Website</a>
+                            <a href="#" class="btn-primary view-website-btn" data-image="https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?w=800&h=400&fit=crop" data-title="Netflix Clone">View Website</a>
                             <button class="btn-code" aria-label="View code">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M16 18L22 12L16 6M8 6L2 12L8 18"/>
@@ -125,14 +225,14 @@
                 </article>
                 <!-- Project 2: Tesla -->
                 <article class="project-card">
-                    <div class="project-banner" style="background: linear-gradient(135deg, #000000 0%, #333333 100%);">
-                        <span style="font-size: 48px; font-weight: 900; color: rgba(255,255,255,0.3);">T</span>
+                    <div class="project-banner">
+                        <img src="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800&h=400&fit=crop" alt="Tesla Website Project" class="project-cover">
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">Tesla Website</h3>
                         <p class="project-subtitle">Built with HTML, CSS and JavaScript</p>
                         <div class="project-actions">
-                            <a href="#" class="btn-primary">View Website</a>
+                            <a href="#" class="btn-primary view-website-btn" data-image="https://images.unsplash.com/photo-1560958089-b8a1929cea89?w=800&h=400&fit=crop" data-title="Tesla Website">View Website</a>
                             <button class="btn-code" aria-label="View code">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M16 18L22 12L16 6M8 6L2 12L8 18"/>
@@ -144,14 +244,14 @@
 
                 <!-- Project 3: YouTube -->
                 <article class="project-card">
-                    <div class="project-banner" style="background: linear-gradient(135deg, #FF0000 0%, #CC0000 100%);">
-                        <span style="font-size: 48px; font-weight: 900; color: rgba(255,255,255,0.3);">Y</span>
+                    <div class="project-banner">
+                        <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&h=400&fit=crop" alt="YouTube Clone Project" class="project-cover">
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">YouTube Clone</h3>
                         <p class="project-subtitle">Built with HTML and CSS</p>
                         <div class="project-actions">
-                            <a href="#" class="btn-primary">View Website</a>
+                            <a href="#" class="btn-primary view-website-btn" data-image="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&h=400&fit=crop" data-title="YouTube Clone">View Website</a>
                             <button class="btn-code" aria-label="View code">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M16 18L22 12L16 6M8 6L2 12L8 18"/>
@@ -163,14 +263,14 @@
 
                 <!-- Project 4: E-Commerce Platform -->
                 <article class="project-card">
-                    <div class="project-banner" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-                        <span style="font-size: 48px; font-weight: 900; color: rgba(255,255,255,0.3);">E</span>
+                    <div class="project-banner">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=400&fit=crop" alt="E-Commerce Platform Project" class="project-cover">
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">E-Commerce Platform</h3>
                         <p class="project-subtitle">Built with HTML, CSS and JavaScript</p>
                         <div class="project-actions">
-                            <a href="#" class="btn-primary">View Website</a>
+                            <a href="#" class="btn-primary view-website-btn" data-image="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800&h=400&fit=crop" data-title="E-Commerce Platform">View Website</a>
                             <button class="btn-code" aria-label="View code">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M16 18L22 12L16 6M8 6L2 12L8 18"/>
@@ -180,16 +280,16 @@
                     </div>
                     </article>
 
-                <!-- Project 5: Business App -->
+                <!-- Project 5: X Twitter -->
                 <article class="project-card">
-                    <div class="project-banner" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
-                        <span style="font-size: 48px; font-weight: 900; color: rgba(255,255,255,0.3);">B</span>
+                    <div class="project-banner">
+                        <img src="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=800&h=400&fit=crop" alt="X Twitter Clone Project" class="project-cover">
                     </div>
                     <div class="project-content">
-                        <h3 class="project-title">Business Application</h3>
+                        <h3 class="project-title">X Twitter Clone</h3>
                         <p class="project-subtitle">Built with HTML, CSS and JavaScript</p>
                         <div class="project-actions">
-                            <a href="#" class="btn-primary">View Website</a>
+                            <a href="#" class="btn-primary view-website-btn" data-image="https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?w=800&h=400&fit=crop" data-title="X Twitter Clone">View Website</a>
                             <button class="btn-code" aria-label="View code">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M16 18L22 12L16 6M8 6L2 12L8 18"/>
@@ -201,14 +301,14 @@
 
                 <!-- Project 6: Portfolio Website -->
                 <article class="project-card">
-                    <div class="project-banner" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
-                        <span style="font-size: 48px; font-weight: 900; color: rgba(255,255,255,0.3);">P</span>
+                    <div class="project-banner">
+                        <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&h=400&fit=crop" alt="Portfolio Website Project" class="project-cover">
                     </div>
                     <div class="project-content">
                         <h3 class="project-title">Portfolio Website</h3>
                         <p class="project-subtitle">Built with HTML and CSS</p>
                         <div class="project-actions">
-                            <a href="#" class="btn-primary">View Website</a>
+                            <a href="#" class="btn-primary view-website-btn" data-image="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=800&h=400&fit=crop" data-title="Portfolio Website">View Website</a>
                             <button class="btn-code" aria-label="View code">
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                     <path d="M16 18L22 12L16 6M8 6L2 12L8 18"/>
@@ -219,6 +319,20 @@
                 </article>
             </div>
         </section>
+
+    <!-- Project Modal -->
+    <div id="projectModal" class="project-modal">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" aria-label="Close modal">
+                <i class="bi bi-x-lg"></i>
+            </button>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <div class="modal-image-container">
+                <img id="modalImage" src="" alt="Project cover" class="modal-image">
+            </div>
+        </div>
+    </div>
 
     <!-- Footer -->
     <footer class="footer-bar">
